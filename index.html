@@ -34,8 +34,8 @@
 
         <!-- Mode Tabs -->
         <div class="flex border-b">
-            <button onclick="switchMode('index')" id="tab-index" class="flex-1 py-3 text-sm font-bold tab-active transition-all">指数入力</button>
-            <button onclick="switchMode('stats')" id="tab-stats" class="flex-1 py-3 text-sm font-bold text-gray-400 transition-all">成績入力</button>
+            <button type="button" onclick="switchMode('index')" id="tab-index" class="flex-1 py-3 text-sm font-bold tab-active transition-all focus:outline-none">指数入力</button>
+            <button type="button" onclick="switchMode('stats')" id="tab-stats" class="flex-1 py-3 text-sm font-bold text-gray-400 transition-all focus:outline-none">成績入力</button>
         </div>
 
         <!-- Main Content -->
@@ -94,10 +94,10 @@
 
             <!-- Action Buttons -->
             <div class="mt-6 flex gap-2">
-                <button onclick="calculateOSB()" class="flex-[2] bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg shadow-md transform active:scale-95 transition-all">
+                <button type="button" onclick="calculateOSB()" class="flex-[2] bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg shadow-md transform active:scale-95 transition-all focus:outline-none">
                     計算する
                 </button>
-                <button onclick="resetAll()" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-600 font-bold py-3 rounded-lg transform active:scale-95 transition-all">
+                <button type="button" onclick="resetAll()" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-600 font-bold py-3 rounded-lg transform active:scale-95 transition-all focus:outline-none">
                     リセット
                 </button>
             </div>
@@ -141,6 +141,7 @@
                 modeStats.classList.remove('hidden');
                 modeIndex.classList.add('hidden');
             }
+            // モードを切り替えても結果エリアは隠さない（データが残っている可能性があるため）
         }
 
         function formatValue(val) {
@@ -158,7 +159,6 @@
                 slg = formatValue(document.getElementById('slg').value);
                 risp = formatValue(document.getElementById('risp').value);
             } else {
-                // Stats calculation
                 const ab = parseFloat(document.getElementById('ab').value) || 0;
                 const h = parseFloat(document.getElementById('hits').value) || 0;
                 const bb = parseFloat(document.getElementById('bb').value) || 0;
@@ -167,14 +167,9 @@
                 const r_ab = parseFloat(document.getElementById('risp_ab').value) || 0;
                 const r_h = parseFloat(document.getElementById('risp_h').value) || 0;
 
-                // OBP = (H + BB) / (AB + BB + SF)
                 const obpDenom = (ab + bb + sf);
                 obp = obpDenom > 0 ? (h + bb) / obpDenom : 0;
-                
-                // SLG = TB / AB
                 slg = ab > 0 ? tb / ab : 0;
-                
-                // RISP = H_risp / AB_risp
                 risp = r_ab > 0 ? r_h / r_ab : 0;
             }
 
@@ -221,11 +216,15 @@
         }
 
         function resetAll() {
-            // All inputs reset
+            // 全ての入力をクリア
             const inputs = document.querySelectorAll('input');
-            inputs.forEach(input => input.value = '');
-            // Result hide
+            inputs.forEach(input => {
+                input.value = '';
+            });
+            // 結果エリアを隠す
             document.getElementById('resultArea').classList.add('hidden');
+            // デバッグ表示もクリア
+            document.getElementById('calcDetails').innerHTML = '';
         }
     </script>
 </body>
